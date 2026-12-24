@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>จองคิวกายภาพบำบัดและนวดแผนไทย</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -139,6 +140,28 @@ button.go:hover:not(:disabled):not(.on){background:var(--cta);border:0;filter:br
 .ynote b{color:var(--blue)}
 #cal button.full:not(.on){color:#8a9aa8;background:#f3f6f9}
 #cal button.full:not(.on):hover{background:#e9eef3}
+
+/* ───────── ล็อกอิน / ข้อมูลส่วนตัว / การจองของฉัน ───────── */
+.gate{display:grid;justify-items:center;text-align:center;gap:8px;max-width:560px;margin:0 auto 20px;overflow:hidden}
+.gate-art{margin:-18px -18px 6px;align-self:stretch}.gate-art svg{display:block;width:100%;height:auto}
+.gate p{color:var(--mute);margin:0;max-width:40ch}
+.line-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:10px;padding:0 28px;border:0;border-radius:99px;background:#06c755;color:#062b14;font:600 18px/1 var(--head);box-shadow:0 6px 0 #04913d,0 14px 22px -10px rgba(6,199,85,.7)}
+.line-btn:hover:not(:disabled){background:#06c755;border:0;filter:brightness(1.05)}
+.line-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #04913d}
+#reg{max-width:640px;margin:0 auto 20px}.mute{color:var(--mute)}.err{color:#b42318;font-weight:600;min-height:1.6em;margin:8px 0}
+#reg .row{margin-top:12px}
+.userbar{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 26px -20px rgba(20,120,184,.5)}
+.userbar>div{flex:1;min-width:0;line-height:1.35}.userbar b{display:block;font-family:var(--head);font-size:17px}
+button.mini{min-height:36px;padding:4px 14px;font-size:14px;border-radius:12px}
+.mebox{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;background:var(--sky);border-radius:16px}
+.mebox>div{flex:1;min-width:0}.mebox b{display:block}
+.mine{margin-bottom:20px}.mine h2{font-size:19px;margin-bottom:10px}
+.mine ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mine li{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:#fbfdff}
+.mine li>div{flex:1;min-width:0}.mine li b{display:block;font-weight:600}
+.st{flex:none;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.st-ok{background:var(--mint-soft);color:#0b6b57}.st-no{background:#f1f4f7;color:#6b7c8a}.st-done{background:var(--blue-soft);color:#0f5f93}
+@media(max-width:600px){.gate-art{margin:-14px -14px 4px}}
 /* ───────── หน้าต่างแนะนำ ───────── */
 dialog{border:0;padding:0;border-radius:34px;width:min(430px,94vw);color:var(--ink);box-shadow:0 40px 80px -20px rgba(11,58,83,.6)}
 dialog::backdrop{background:#0b3a5399;backdrop-filter:blur(6px)}
@@ -168,6 +191,20 @@ dialog::backdrop{background:#0b3a5399;backdrop-filter:blur(6px)}
 <body>
 <main>
 <header class="hero"><div><span class="tag"><i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.600 4.600 0 0 1 8-3 4.600 4.600 0 0 1 8 3c0 5.800-8 11-8 11z" fill="#ff6f8a"/></svg></i>ศูนย์สร้างสุข กองสาธารณสุข อบจ.สระบุรี</span><h1>จองคิวกายภาพบำบัดและนวดแผนไทย</h1><div class="hrs"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1478b8" stroke-width="2.200" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>จ.–ศ. เวลาราชการ</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b7a66" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>นอกเวลา 17.00–20.30 น.</span></div><div class="ins"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b7a66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg></i>ใช้งานประกันของ อบจ.สระบุรี ได้แล้ว</div><p class="lead">ดูแลสุขภาพ ส่งเสริมสุขภาวะ เพื่อคุณภาพชีวิตที่ดีกว่า</p></div><div class="scene" id="hero-art"></div></header>
+<section class="card gate" id="gate" aria-live="polite"><div class="gate-art" id="gateArt"></div><h2 id="gateT">กำลังโหลด…</h2><p id="gateP"></p><button type="button" class="line-btn" id="gateBtn" hidden></button></section>
+<section class="card" id="reg" hidden><h2><span class="av" data-av="1"></span><span id="regT"></span></h2><p id="regP" class="mute"></p>
+<form id="rf"><div class="two">
+<p><label>ชื่อจริง<input class="full" id="fname" required maxlength="60" autocomplete="given-name"></label></p>
+<p><label>นามสกุล<input class="full" id="lname" required maxlength="60" autocomplete="family-name"></label></p>
+<p><label>เลขบัตรประชาชน 13 หลัก<input class="full" id="idc" required inputmode="numeric" maxlength="13" autocomplete="off" placeholder="x xxxx xxxxx xx x"><small>กรอกเฉพาะตัวเลข ไม่ต้องใส่ขีด</small></label></p>
+<p><label>เบอร์โทรศัพท์<input class="full" id="phone" required inputmode="numeric" pattern="0[0-9]{8,9}" placeholder="08xxxxxxxx"></label></p>
+</div>
+<label id="rconsentBox"><input type="checkbox" id="rconsent" required> ยินยอมให้กองสาธารณสุข อบจ.สระบุรี เก็บและใช้ข้อมูลส่วนบุคคลและข้อมูลสุขภาพของข้าพเจ้า เพื่อการให้บริการ ยืนยันตัวตน และติดต่อกลับ</label>
+<p id="rmsg" class="err" role="alert"></p>
+<div class="row"><button class="go" id="rgo" style="flex:1 1 220px">บันทึกข้อมูล</button><button type="button" id="rback" hidden>ย้อนกลับ</button></div></form></section>
+<div id="app" hidden>
+<div class="userbar"><span class="av" data-av="1"></span><div><b id="hello"></b><small>เข้าสู่ระบบด้วย LINE แล้ว</small></div><button type="button" class="mini" id="logout">ออกจากระบบ</button></div>
+<section class="card mine" id="mine" hidden><h2>การจองของฉัน</h2><ul id="mineList"></ul></section>
 <form id="f">
 <section class="card"><h2><span class="av" data-av="0"></span>เลือกบริการและเวลา</h2>
 <div class="tabs" id="tabs"></div><p><select id="svc" aria-label="บริการ"><option>กายภาพบำบัด</option><option>นวดแผนไทย</option></select></p>
@@ -179,102 +216,149 @@ dialog::backdrop{background:#0b3a5399;backdrop-filter:blur(6px)}
 </section>
 <section class="card">
 <h2><span class="av" data-av="1"></span>ซักประวัติก่อนรับบริการ</h2>
+<div class="mebox"><div><b id="meName"></b><small id="meSub"></small></div><button type="button" class="mini" id="editMe">แก้ไข</button></div>
 <label>อาการเป็นยังไงบ้าง?<textarea id="symptom" required maxlength="1000" placeholder="เช่น ปวดหลังส่วนล่าง ปวดไหล่ ชาที่มือ เดินลำบาก ฯลฯ"></textarea></label>
 <p>แนบเอกสารอื่น เช่น ใบส่งตัว ใบรับรองแพทย์ (ถ้ามี)<br><input class="full" type="file" id="docs" multiple accept="image/*,.pdf,.doc,.docx"><small>สูงสุด 5 ไฟล์ ไฟล์ละไม่เกิน 5 MB</small></p>
-
 <div class="hi">แจ้งสิทธิการรักษาเพื่อเก็บเป็นข้อมูลเท่านั้น ไม่มีค่าใช้จ่ายจากการกรอก</div>
 <div id="rights"></div>
 <input class="full" id="rightOther" hidden maxlength="100" placeholder="ระบุสิทธิการรักษา เช่น ประกันชีวิต / สิทธิ์ท้องถิ่น" aria-label="ระบุสิทธิอื่น ๆ" style="margin-top:2px">
-<div class="two">
-<p><label>ชื่อจริง<input class="full" id="fname" required maxlength="60" autocomplete="given-name"></label></p>
-<p><label>นามสกุล<input class="full" id="lname" required maxlength="60" autocomplete="family-name"></label></p>
-<p><label>เลขบัตรประชาชน 13 หลัก<input class="full" id="idc" required inputmode="numeric" maxlength="13" pattern="[0-9]{13}" autocomplete="off" placeholder="x xxxx xxxxx xx x"><small>กรอกเฉพาะตัวเลข ไม่ต้องใส่ขีด</small></label></p>
-<p><label>เบอร์โทรศัพท์<input class="full" id="phone" required inputmode="numeric" pattern="0[0-9]{8,9}" placeholder="08xxxxxxxx"></label></p>
-</div>
-<label><input type="checkbox" required> ยินยอมให้กองสาธารณสุขเก็บและใช้ข้อมูลส่วนบุคคลและข้อมูลสุขภาพนี้ เพื่อการให้บริการและติดต่อกลับ</label>
+<label><input type="checkbox" required> ยืนยันว่าข้อมูลอาการข้างต้นถูกต้อง และยินยอมให้ใช้เพื่อการให้บริการและติดต่อกลับ</label>
 <div class="bar"><p id="msg" role="alert"></p>
 <button class="go" id="go">ยืนยันการจองคิว</button></div>
 </section>
 </form>
+</div>
 
 </main>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbxohelm0ozlfiyGEbAVO6vioRSlWbtuvbZpH3qzvWOH2A-qNoT7Z0YtZuFczX0TqwMojw/exec'; // วาง URL ของ Apps Script (ลงท้าย /exec)
-/* วันหยุดราชการ (ศูนย์ปิด) · ปี 2569 ที่เหลือ + ปี 2570 ตามประกาศ ธปท. ฉบับที่ 37/2569 (18 วัน)
-   ⚠ ปี 2570 ยังรอมติ ครม. ฉบับเต็ม: วันพืชมงคลและวันหยุดราชการพิเศษอื่น ๆ ยังไม่ได้ใส่ เพิ่มได้ที่นี่เมื่อประกาศ */
-const HOLIDAYS=[
- '2026-12-07','2026-12-10','2026-12-16','2026-12-31',
- '2027-01-01','2027-02-22','2027-04-06','2027-04-13','2027-04-14','2027-04-15','2027-05-03','2027-05-04','2027-05-20',
- '2027-06-03','2027-07-19','2027-07-28','2027-08-12','2027-10-13','2027-10-25','2027-12-06','2027-12-10','2027-12-31'
-];
-const GROUPS={'🌅 รอบเช้า':['10.00-11.00','11.00-12.00'],'🌤 รอบบ่าย':['13.30-14.30','14.30-15.30','15.30-16.30'],'🌙 รอบเย็น (นอกเวลา)':['17.00-18.00','18.00-19.00','19.00-20.30']};
-const FULL_SLOTS=['19.00-20.30']; // รอบที่ตั้งเป็น "เต็ม" ไว้เสมอ (เริ่มตั้งแต่ 1 ทุ่ม)
-const EVENING=GROUPS['🌙 รอบเย็น (นอกเวลา)'];
-const LAST_OPEN_YEAR=2027; // ปีสุดท้ายที่เปิดให้จอง (ค.ศ. 2027 = พ.ศ. 2570)
-/* ตัวอย่างการแสดงผลตอนคิวเต็ม: วันที่ใส่ตรงนี้จะถูกตั้งให้เต็มทุกรอบ (ลบออกเมื่อใช้งานจริง) */
-const FORCE_FULL={'กายภาพบำบัด':['2026-12-25']};
+const API_URL='https://script.google.com/macros/s/AKfycbxohelm0ozlfiyGEbAVO6vioRSlWbtuvbZpH3qzvWOH2A-qNoT7Z0YtZuFczX0TqwMojw/exec'; // URL ของ Apps Script (ลงท้าย /exec)
+const LIFF_ID='2013400254-qalxPej5'; // จาก LINE Developers → ช่อง LINE Login → แท็บ LIFF (หน้าตาเช่น 1234567890-AbCdEfGh)
+/* ค่าเริ่มต้น: จะถูกแทนที่ด้วยค่าจากแท็บ "ตั้งค่า / วันหยุด / รอบเวลา" ในชีตเมื่อโหลดสำเร็จ (แก้วันหยุดและจำนวนคิวในชีต ไม่ต้องแก้ไฟล์นี้) */
+let HOLIDAYS=['2026-12-07','2026-12-10','2026-12-16','2026-12-31','2027-01-01','2027-02-22','2027-04-06','2027-04-13','2027-04-14','2027-04-15','2027-05-03','2027-05-04','2027-05-20','2027-06-03','2027-07-19','2027-07-28','2027-08-12','2027-10-13','2027-10-25','2027-12-06','2027-12-10','2027-12-31'];
+let LAST_DATE='2027-12-31',FORCE_FULL={};
+let SLOT_LIST=['10.00-11.00','11.00-12.00','13.30-14.30','14.30-15.30','15.30-16.30','17.00-18.00','18.00-19.00','19.00-20.30'];
+let CAPS={'10.00-11.00':2,'11.00-12.00':2,'13.30-14.30':2,'14.30-15.30':2,'15.30-16.30':2,'17.00-18.00':1,'18.00-19.00':1,'19.00-20.30':0};
+let EVENING_SET=new Set(['17.00-18.00','18.00-19.00','19.00-20.30']);
 const YEAR_SCAN_MAX=20;    // ถ้าเหลือวันให้จองในปีนี้ไม่เกินกี่วัน ให้ตรวจล่วงหน้าว่าเต็มทั้งปีหรือยัง
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
-let view=new Date(),date='',slot='',staff='',right='',num=1,unit='วัน',booked={},therapists=[1,2,3,4].map(i=>({name:'นักกายภาพ '+i,nick:'',key:'นักกายภาพ '+i})),relief=new Set(),images=[];
+let view=new Date(),date='',slot='',right='',booked={},TOKEN='',ME=null,editing=false,appReady=false;
 view.setDate(1);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const longDate=k=>new Date(k+'T00:00').toLocaleDateString('th-TH',{dateStyle:'long'});
+const svcName=v=>v==='นวดแผนไทย'?'แพทย์แผนไทย':v;
 function btn(box,html,on,fn,off){const b=document.createElement('button');b.type='button';b.innerHTML=html;b.className=on?'on':'';b.disabled=!!off;b.onclick=fn;box.append(b);return b}
+
+/* ───────── ล็อกอิน LINE ───────── */
+function gate(title,msg,b){$('gate').hidden=false;$('reg').hidden=true;$('app').hidden=true;$('gateT').textContent=title;$('gateP').textContent=msg||'';
+ const g=$('gateBtn');g.hidden=!b;if(b){g.textContent=b.text;g.onclick=b.fn}}
+const login=()=>{try{liff.logout()}catch(e){}liff.login({redirectUri:location.href})};
+const loginBtn={text:'เข้าสู่ระบบด้วย LINE',fn:login};
+async function api(action,data={}){
+ const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify({action,idToken:TOKEN,...data})})).json();
+ if(r.code==='AUTH'){gate('กรุณาเข้าสู่ระบบอีกครั้ง',r.error,loginBtn);throw new Error('AUTH')}
+ return r}
+async function loadConfig(){
+ try{const r=await(await fetch(API_URL+'?action=config')).json();if(!r.ok)return;const c=r.config;
+  HOLIDAYS=c.holidays;LAST_DATE=c.lastDate;FORCE_FULL=c.forceFull||{};SLOT_LIST=c.slots.map(s=>s.slot);
+  CAPS=Object.fromEntries(c.slots.map(s=>[s.slot,s.cap]));EVENING_SET=new Set(c.slots.filter(s=>s.group.includes('เย็น')).map(s=>s.slot))}
+ catch(e){console.error(e)}}
+async function start(){
+ gate('กำลังตรวจสอบการเข้าสู่ระบบ…','');
+ if(!/^\d+-\w+$/.test(LIFF_ID))return gate('ยังไม่ได้ตั้งค่าการล็อกอิน LINE','ผู้ดูแลระบบต้องใส่ LIFF ID ในตัวแปร LIFF_ID ของไฟล์นี้ก่อน (ดูขั้นตอนในคู่มือติดตั้ง)');
+ if(!window.liff)return gate('โหลดระบบ LINE ไม่สำเร็จ','กรุณาตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้านี้');
+ try{await liff.init({liffId:LIFF_ID})}catch(e){return gate('เริ่มระบบ LINE ไม่สำเร็จ',(e&&e.message)||'')}
+ if(!liff.isLoggedIn())return gate('เข้าสู่ระบบก่อนจองคิว','ใช้บัญชี LINE ของคุณเพื่อยืนยันตัวตน ระบบจะเก็บข้อมูลของคุณเป็นความลับและไม่เปิดเผยให้ผู้อื่น',loginBtn);
+ TOKEN=liff.getIDToken();
+ if(!TOKEN)return gate('ยังไม่ได้รับสิทธิ์ข้อมูลโปรไฟล์','ต้องเปิดสิทธิ์ openid และ profile ในการตั้งค่า LIFF ของช่อง LINE Login แล้วเข้าสู่ระบบใหม่',loginBtn);
+ try{await Promise.all([loadConfig(),refresh()])}catch(e){if(e.message!=='AUTH')gate('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ','กรุณารีเฟรชหน้านี้อีกครั้ง หรือติดต่อเจ้าหน้าที่')}
+}
+async function refresh(){const r=await api('me');if(!r.ok)throw new Error(r.error);ME=r;r.registered?showApp():showReg(false)}
+
+/* ───────── ข้อมูลส่วนตัว (ลงทะเบียนครั้งแรก / แก้ไข) ───────── */
+const validId=s=>{if(!/^\d{13}$/.test(s))return false;let a=0;for(let i=0;i<12;i++)a+=s[i]*(13-i);return(11-a%11)%10===+s[12]};
+$('idc').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,13);
+function showReg(edit){editing=edit;$('gate').hidden=true;$('app').hidden=true;$('reg').hidden=false;
+ $('regT').textContent=edit?'แก้ไขข้อมูลส่วนตัว':'กรอกข้อมูลส่วนตัว (ครั้งแรกครั้งเดียว)';
+ $('regP').textContent=edit?'แก้ไขชื่อและเบอร์โทรได้ ส่วนเลขบัตรประชาชนหากต้องการแก้ไข กรุณาติดต่อเจ้าหน้าที่':'ข้อมูลนี้ใช้ยืนยันตัวตนและติดต่อกลับ ครั้งต่อไปไม่ต้องกรอกอีก';
+ const u=(ME&&ME.user)||{};$('fname').value=u.firstName||'';$('lname').value=u.lastName||'';$('phone').value=u.phone||'';
+ $('idc').value=edit?u.idMasked:'';$('idc').disabled=edit;$('idc').required=!edit;$('idc').removeAttribute('pattern');
+ $('rconsentBox').hidden=edit;$('rconsent').required=!edit;$('rback').hidden=!edit;$('rmsg').textContent='';scrollTo(0,0)}
+$('rf').onsubmit=async e=>{e.preventDefault();const say=t=>$('rmsg').textContent=t;
+ if(!editing&&!validId($('idc').value))return say('เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
+ if(!/^0\d{8,9}$/.test($('phone').value))return say('เบอร์โทรศัพท์ไม่ถูกต้อง');
+ $('rgo').disabled=true;say('กำลังบันทึก…');
+ try{const r=await api('register',{firstName:$('fname').value.trim(),lastName:$('lname').value.trim(),idCard:editing?'':$('idc').value,phone:$('phone').value,consent:$('rconsent').checked});
+  if(!r.ok)return say(r.error);ME=r;showApp()}catch(x){if(x.message!=='AUTH')say('บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง')}finally{$('rgo').disabled=false}};
+$('rback').onclick=()=>showApp();
+$('editMe').onclick=()=>showReg(true);
+
+/* ───────── หน้าจอง ───────── */
+function showApp(){$('gate').hidden=true;$('reg').hidden=true;$('app').hidden=false;
+ const u=ME.user;$('hello').textContent='สวัสดี คุณ'+u.firstName;
+ $('meName').textContent=u.firstName+' '+u.lastName;$('meSub').textContent='โทร '+u.phone+' · บัตร '+u.idMasked+(u.hn?' · HN '+u.hn:'');
+ $('logout').hidden=!!(window.liff&&liff.isInClient&&liff.isInClient());renderMine();
+ if(!appReady){appReady=true;calendar();checkYear()}else{calendar()}}
+$('logout').onclick=()=>{try{liff.logout()}catch(e){}location.reload()};
+function renderMine(){const list=ME.bookings||[],tday=new Date().toISOString().slice(0,10);
+ $('mine').hidden=!list.length;
+ $('mineList').innerHTML=list.map(b=>`<li><div><b>${longDate(b.date)}</b><small>${esc(b.slot)} น. · ${esc(svcName(b.service))}</small></div><span class="st st-${b.status==='จอง'?'ok':b.status==='ยกเลิก'?'no':'done'}">${esc(b.status)}</span>${b.status==='จอง'&&b.date>tday?`<button type="button" class="mini" data-cancel="${esc(b.id)}" data-d="${esc(b.date)}">ยกเลิก</button>`:''}</li>`).join('')}
+$('mineList').onclick=async e=>{const b=e.target.closest('[data-cancel]');if(!b)return;
+ if(!confirm('ยกเลิกคิววันที่ '+longDate(b.dataset.d)+' ใช่หรือไม่?'))return;b.disabled=true;
+ try{const r=await api('cancel',{id:b.dataset.cancel});if(!r.ok){alert(r.error);b.disabled=false;return}
+  ME=r;renderMine();for(const k in dayCache)delete dayCache[k];fullDays.clear();if(date)choose(date);else calendar();checkYear()}catch(x){b.disabled=false}};
+
+/* ───────── ปฏิทินและรอบเวลา ───────── */
 const ymd=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;
 const fk=k=>$('svc').value+'|'+k,fullDays=new Set(),dayCache={};
-const OFF=(x,k,now)=>x<=now||x.getDay()%6==0||HOLIDAYS.includes(k)||x.getFullYear()>LAST_OPEN_YEAR;
+const OFF=(x,k,now)=>x<=now||x.getDay()%6==0||HOLIDAYS.includes(k)||k>LAST_DATE;
 const forced=(svc,k)=>(FORCE_FULL[svc]||[]).includes(k);
-const fullBooked=()=>Object.fromEntries(Object.values(GROUPS).flat().map(s=>[s,{'':cap(s)}]));
+const cap=s=>CAPS[s]??0;
+const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const leftIn=(s,b)=>Math.max(0,cap(s)-sum(b[s]));
+const left=s=>leftIn(s,booked);
+const dayLeft=b=>SLOT_LIST.reduce((a,s)=>a+leftIn(s,b),0);
+const fullBooked=()=>Object.fromEntries(SLOT_LIST.map(s=>[s,{'':cap(s)}]));
 function calendar(){
  const y=view.getFullYear(),m=view.getMonth(),now=new Date();now.setHours(0,0,0,0);
  $('month').textContent=view.toLocaleDateString('th-TH',{month:'long',year:'numeric'});
  $('prev').disabled=y*12+m<=now.getFullYear()*12+now.getMonth();
- $('next').disabled=y*12+m>=LAST_OPEN_YEAR*12+11;
+ $('next').disabled=y*12+m>=+LAST_DATE.slice(0,4)*12+ +LAST_DATE.slice(5,7)-1;
  $('cal').innerHTML=['อา','จ','อ','พ','พฤ','ศ','ส'].map(d=>`<small>${d}</small>`).join('')+'<span></span>'.repeat(view.getDay());
  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const x=new Date(y,m,d),k=ymd(x),full=fullDays.has(fk(k)),off=OFF(x,k,now);
   const b=btn($('cal'),full&&!off?`${d}<i>เต็ม</i>`:d,k===date,()=>choose(k),off);if(full&&!off)b.classList.add('full')}
 }
 async function choose(k){
- date=k;slot=staff='';booked={};calendar();$('slots').textContent='กำลังโหลด…';
+ date=k;slot='';booked={};calendar();$('slots').textContent='กำลังโหลด…';
  if(forced($('svc').value,k)){booked=dayCache[fk(k)]=fullBooked();slots();return}
- if(API_URL)try{const r=await(await fetch(`${API_URL}?date=${k}&service=${encodeURIComponent($('svc').value)}`)).json();if(date!==k)return;if(!r.ok)throw 0;booked=r.booked;therapists=r.therapists||therapists;dayCache[fk(k)]=booked}
- catch(e){console.error(e);if(date===k)$('slots').textContent='โหลดคิวว่างไม่สำเร็จ กรุณาเลือกวันอีกครั้ง ('+(e&&e.message||'เซิร์ฟเวอร์ตอบว่าไม่สำเร็จ')+', เปิดจาก '+location.protocol+'//'+location.host+')';return}
+ try{const r=await(await fetch(`${API_URL}?date=${k}&service=${encodeURIComponent($('svc').value)}`)).json();if(date!==k)return;if(!r.ok)throw 0;booked=r.booked;dayCache[fk(k)]=booked}
+ catch(e){console.error(e);if(date===k)$('slots').textContent='โหลดคิวว่างไม่สำเร็จ กรุณาเลือกวันอีกครั้ง';return}
  slots()
 }
-const used=(s,p)=>(booked[s]||{})[p]||0;
-const cap=s=>EVENING.includes(s)?1:2; // เช้า/บ่าย 2 เคสต่อช่วง · เย็น 1 เคสต่อช่วง
-const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-/* ผู้ใช้ไม่ต้องเลือกนักกายภาพ: ระบบเลือกให้เองจากคนที่ยังว่างและมีคิวน้อยที่สุดในรอบนั้น (เซิร์ฟเวอร์ยังต้องการชื่อ) */
-const needStaff=()=>$('svc').value==='กายภาพบำบัด'&&!EVENING.includes(slot);
-const autoStaff=()=>{const c=therapists.filter(t=>used(slot,t.key)<2).sort((a,b)=>used(slot,a.key)-used(slot,b.key));return c.length?c[0].key:''};
-const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
-const total=s=>sum(booked[s]);
-const leftIn=(s,b)=>FULL_SLOTS.includes(s)?0:Math.max(0,cap(s)-sum(b[s]));
-const left=s=>leftIn(s,booked);
-const dayLeft=b=>Object.values(GROUPS).flat().reduce((a,s)=>a+leftIn(s,b),0);
 function slots(){
- const long=new Date(date+'T00:00').toLocaleDateString('th-TH',{dateStyle:'long'});
+ const long=longDate(date);
  if(!dayLeft(booked)){$('slots').innerHTML=`<div class="full-note" role="status"><b>วันที่ ${long} คิวเต็มแล้ว</b>ทุกรอบเวลาถูกจองครบ กรุณาเลือกวันอื่น</div>`;fullDays.add(fk(date));calendar();showYear(yearIsFull());return}
  $('slots').innerHTML=`<p>วันที่ ${long} เลือกรอบเวลา</p>`;
  const r=document.createElement('div');r.className='row';$('slots').append(r);
- for(const s of Object.values(GROUPS).flat()){const free=left(s),eve=EVENING.includes(s);
+ for(const s of SLOT_LIST){const free=left(s),eve=EVENING_SET.has(s);
   btn(r,`${s} น.<small>${free>0?'ว่าง':'เต็ม'}${eve?' · นอกเวลา':''}</small>`,s===slot,()=>{slot=s;slots()},free<=0)}
 }
 /* ตรวจว่าคิวเต็มหรือยัง */
-function daysFrom(lastYear){const now=new Date();now.setHours(0,0,0,0);const out=[];
- for(let x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);x.getFullYear()<=lastYear;x.setDate(x.getDate()+1)){const k=ymd(x);if(!OFF(x,k,now))out.push(k)}return out}
-const remainingDays=()=>daysFrom(LAST_OPEN_YEAR);                 // ทุกวันที่ยังเปิดจอง
-const thisYearDays=()=>daysFrom(new Date().getFullYear());          // เฉพาะที่เหลือในปีนี้
+function daysFrom(limit){const now=new Date();now.setHours(0,0,0,0);const out=[];limit=limit<LAST_DATE?limit:LAST_DATE;
+ for(let x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);ymd(x)<=limit;x.setDate(x.getDate()+1)){const k=ymd(x);if(!OFF(x,k,now))out.push(k)}return out}
+const remainingDays=()=>daysFrom(LAST_DATE);                                  // ทุกวันที่ยังเปิดจอง
+const thisYearDays=()=>daysFrom(new Date().getFullYear()+'-12-31');          // เฉพาะที่เหลือในปีนี้
 const allFull=list=>list.every(k=>fullDays.has(fk(k)));
 const yearIsFull=()=>allFull(remainingDays());
-function showYear(full){const n=new Date().getFullYear(),svc=$('svc').value;
+function showYear(full){const n=new Date().getFullYear(),svc=$('svc').value,ly=+LAST_DATE.slice(0,4);
  $('pick').hidden=full;$('yearfull').hidden=!full;
- if(full){$('yfT').textContent=`คิว${svc}ถึงปี ${LAST_OPEN_YEAR+543} เต็มหมดแล้ว`;$('yfP').textContent=`ขออภัย คิวที่เปิดให้จองถูกจองครบทุกวัน กรุณากลับมาจองใหม่ในปี ${LAST_OPEN_YEAR+544}`}
- const cur=thisYearDays(),n1=!full&&allFull(cur);
+ if(full){$('yfT').textContent=`คิว${svcName(svc)}ถึงปี ${ly+543} เต็มหมดแล้ว`;$('yfP').textContent=`ขออภัย คิวที่เปิดให้จองถูกจองครบทุกวัน กรุณากลับมาจองใหม่ในปี ${ly+544}`}
+ const cur=thisYearDays(),n1=!full&&allFull(cur)&&ly>n;
  $('ynote').hidden=!n1;if(n1)$('ynote').innerHTML=`<b>คิวปี ${n+543} เต็มแล้ว</b>ไม่มีวันว่างเหลือในปีนี้ เลือกจองคิวปี ${n+544} ได้ที่เดือนถัดไป`}
 async function getDay(k,svc){const key=svc+'|'+k;if(forced(svc,k))return dayCache[key]=fullBooked();if(key in dayCache)return dayCache[key];
  try{const r=await(await fetch(`${API_URL}?date=${k}&service=${encodeURIComponent(svc)}`)).json();if(!r.ok)throw 0;return dayCache[key]=r.booked||{}}catch(e){return null}}
 async function checkYear(){
  const svc=$('svc').value,days=thisYearDays();
- if(days.length&&API_URL&&days.length<=YEAR_SCAN_MAX){
+ if(days.length&&days.length<=YEAR_SCAN_MAX){
   const res=[];for(let i=0;i<days.length;i+=5)res.push(...await Promise.all(days.slice(i,i+5).map(k=>getDay(k,svc))));
   if(svc!==$('svc').value)return;
   days.forEach((k,i)=>{if(res[i]&&!dayLeft(res[i]))fullDays.add(svc+'|'+k)});
@@ -283,34 +367,30 @@ async function checkYear(){
 }
 $('prev').onclick=()=>{view.setMonth(view.getMonth()-1);calendar()};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);calendar()};
 $('svc').onchange=()=>date&&choose(date);
+function tabs(){$('tabs').innerHTML='';for(const[v,t]of[['กายภาพบำบัด','กายภาพบำบัด'],['นวดแผนไทย','แพทย์แผนไทย']])btn($('tabs'),t,$('svc').value===v,()=>{$('svc').value=v;tabs();slot='';if(date)choose(date);else calendar();showYear(false);checkYear()})}
+tabs();
+
+/* ───────── ซักประวัติและส่งการจอง ───────── */
 $('rights').innerHTML=['จ่ายเอง','บัตรทอง / UC','ประกันสังคม','ข้าราชการ / รัฐวิสาหกิจ','สิทธิอื่น ๆ'].map(t=>`<label><input type="radio" name="right" value="${t}">${t}</label>`).join('');
 const OTHER='สิทธิอื่น ๆ';
 $('rights').onchange=e=>{right=e.target.value;const o=right===OTHER;$('rightOther').hidden=!o;$('rightOther').required=o;if(o)$('rightOther').focus()};
-$('idc').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'').slice(0,13);
-const validId=s=>{if(!/^\d{13}$/.test(s))return false;let a=0;for(let i=0;i<12;i++)a+=s[i]*(13-i);return(11-a%11)%10===+s[12]};
-function tabs(){$('tabs').innerHTML='';for(const[v,t]of[['กายภาพบำบัด','กายภาพบำบัด'],['นวดแผนไทย','แพทย์แผนไทย']])btn($('tabs'),t,$('svc').value===v,()=>{$('svc').value=v;tabs();slot=staff='';if(date)choose(date);else calendar();showYear(false);checkYear()})}
-tabs();
 const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok({name:f.name,type:f.type,data:r.result.split(',')[1]});r.onerror=no;r.readAsDataURL(f)});
 $('f').onsubmit=async e=>{
- e.preventDefault();const say=t=>$('msg').textContent=t,docs=[...$('docs').files],files=[...images.filter(Boolean),...docs];
+ e.preventDefault();const say=t=>$('msg').textContent=t,docs=[...$('docs').files];
  if(!slot)return say('กรุณาเลือกวันและรอบเวลา');
- const st=needStaff()?autoStaff():'';
- if(needStaff()&&!st)return say('คิวช่วงนี้เต็มแล้ว กรุณารีเฟรชหน้าแล้วเลือกรอบอื่น');
  if(!right)return say('กรุณาเลือกสิทธิการรักษา');
  const other=right===OTHER?$('rightOther').value.trim():'';
  if(right===OTHER&&!other)return say('กรุณาระบุสิทธิการรักษาอื่น ๆ');
- if(!validId($('idc').value))return say('เลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
- if(docs.length>5||files.some(f=>f.size>5*1024*1024))return say('แนบเอกสารได้ 5 ไฟล์ และไฟล์ละไม่เกิน 5 MB');
- if(!API_URL)return say('โหมดทดลอง: ยังไม่ได้ตั้งค่า API_URL ข้อมูลจึงยังไม่ถูกบันทึก');
+ if(docs.length>5||docs.some(f=>f.size>5*1024*1024))return say('แนบเอกสารได้ 5 ไฟล์ และไฟล์ละไม่เกิน 5 MB');
  $('go').disabled=true;say('กำลังบันทึก…');
- try{const body={date,slot,service:$('svc').value,staff:st,symptom:$('symptom').value,duration:'',relief:'',right:other?OTHER+': '+other:right,name:($('fname').value.trim()+' '+$('lname').value.trim()),firstName:$('fname').value.trim(),lastName:$('lname').value.trim(),idCard:$('idc').value,phone:$('phone').value,files:await Promise.all(files.map(read))};
-  const r=await(await fetch(API_URL,{method:'POST',body:JSON.stringify(body)})).json();
-  if(!r.ok){say(r.error);return}
+ try{const r=await api('book',{date,slot,service:$('svc').value,symptom:$('symptom').value,right:other?OTHER+': '+other:right,files:await Promise.all(docs.map(read))});
+  if(!r.ok){say(r.error);if(r.code==='NOREG')showReg(false);return}
   alert('จองคิวสำเร็จ เลขที่ '+r.id);location.reload()
- }catch(x){say('ไม่ได้รับผลยืนยัน กรุณาติดต่อเจ้าหน้าที่ก่อนกดจองซ้ำ')}finally{$('go').disabled=false}
+ }catch(x){if(x.message!=='AUTH')say('ไม่ได้รับผลยืนยัน กรุณาติดต่อเจ้าหน้าที่ก่อนกดจองซ้ำ')}finally{$('go').disabled=false}
 };
-calendar();checkYear();
+start();
 </script>
+
 <dialog id="intro" aria-label="แนะนำบริการ"><div class="art" id="iArt"></div><div class="txt"><h2 id="iH"></h2><p id="iP"></p><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="go" id="iNext">ไปต่อ</button><p><button type="button" id="iSkip">ข้าม</button></p></div></dialog>
 <script>
 /* ภาพประกอบแนวชิบิ น่ารัก ทันสมัย โทนฟ้า-ส้ม (สีเดียวกับโปสเตอร์ศูนย์สร้างสุข) */
@@ -465,6 +545,17 @@ function heroArt(){
   return `<svg viewBox="0 0 520 440" role="img" aria-label="การ์ตูนเจ้าหน้าที่ศูนย์สร้างสุขถือหัวใจ พร้อมผู้รับบริการสองคนยิ้มต้อนรับ">${g}</svg>`;
 }
 
+/* ภาพหน้าล็อกอิน: เจ้าหน้าที่ยิ้ม + ฟองแชทสีเขียวติ๊กถูก + โล่ปลอดภัย */
+function gateArt(){
+  let g=`<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f7ff"/><stop offset="1" stop-color="#d9f6ea"/></linearGradient></defs><rect width="400" height="250" fill="url(#gg)"/>`;
+  g+=ci(60,60,40,'#fff','opacity=".55"')+ci(350,200,56,'#fff','opacity=".45"');
+  g+=shadow(200,236,110,8,.12)+kid(200,112,{top:'#3fcdb0',style:'bun',hair:'#4a3328',skin:'#f3c29c',f:'happy',s:1.05,neckline:'u'});
+  g+=pa('M262 36h92a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16h-58l-22 18v-18h-12a16 16 0 0 1-16-16V52a16 16 0 0 1 16-16z','#06c755')+st('M290 76l14 14 28-30',8,'#fff');
+  g+=pa('M70 98l32-12 32 12v30c0 22-14 36-32 44-18-8-32-22-32-44z','#8fa8ff')+st('M88 130l11 11 21-24',7,'#fff');
+  g+=heart(330,150,11,'#ff8fa3')+spark(36,170,9,'#fff',.95)+spark(150,34,9,'#fff',.95)+plus(372,120,7,'#fff',.9)+plus(30,40,7,'#fff',.9);
+  return `<svg viewBox="0 0 400 250" role="img" aria-label="ล็อกอินด้วย LINE อย่างปลอดภัย">${g}</svg>`;
+}
+
 /* ไอคอนหน้าตัวละครเล็ก ใช้หน้าหัวข้อการ์ด */
 function avatar(n){
   const o=[{top:'#3fcdb0',style:'bun',hair:'#4a3328',skin:'#f3c29c',f:'happy',neckline:'u'},{top:'#8fa8ff',style:'bob',hair:'#2d2438',skin:'#ffd9bd',f:'smile'}][n];
@@ -477,7 +568,7 @@ function slide(){$('iArt').innerHTML=art(step);$('iH').textContent=SLIDES[step][
 $('iNext').onclick=()=>{if(step<2){step++;slide()}else $('intro').close()};
 $('iSkip').onclick=()=>$('intro').close();
 $('intro').onclose=()=>{try{sessionStorage.setItem('intro','1')}catch(e){}};
-$('hero-art').innerHTML=heroArt();
+$('hero-art').innerHTML=heroArt();$('gateArt').innerHTML=gateArt();
 document.querySelectorAll('[data-av]').forEach(e=>e.innerHTML=avatar(+e.dataset.av));
 let seen;try{seen=sessionStorage.getItem('intro')}catch(e){}
 if(!seen){slide();$('intro').showModal()}
